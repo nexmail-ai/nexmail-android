@@ -56,7 +56,7 @@ dependencies {
     implementation("androidx.core:core:1.16.0")
     testImplementation("junit:junit:4.13.2")
     // Android's own org.json is a stub in local tests.
-    testImplementation("org.json:json:20250517")
+    testImplementation("org.json:json:20260814")
 }
 
 // Switches in Google's library that this SDK must never set: they would export
