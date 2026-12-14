@@ -1,0 +1,18 @@
+.DS_Store
+.gradle/
+.kotlin/
+build/
+.idea/
+*.iml
+local.properties
+
+# Never commit keys or provider files
+*.p8
+*.p12
+*.keystore
+*.jks
+*.env
+.env*
+google-services.json
+GoogleService-Info.plist
+*service-account*.json
