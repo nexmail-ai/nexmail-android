@@ -5,8 +5,7 @@ App push through nexmail. Android 7 (API 24) and later, with Google Play service
 You do not need `google-services.json` in your app, or the Google Services Gradle
 plugin: the SDK gets that setup from nexmail.
 
-Not released yet: the package is not published, and push is not open to every
-nexmail account.
+Early release: push is not open to every nexmail account yet.
 
 ## Set up
 
