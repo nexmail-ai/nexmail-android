@@ -20,3 +20,7 @@ updates:
     groups:
       all:
         patterns: ['*']
+    # Major versions decide which apps can use the SDK, so they are taken by hand.
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
