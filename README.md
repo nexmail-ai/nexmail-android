@@ -40,9 +40,11 @@ Nexmail.login(user.id, signature)  // after sign-in, and at each start
 Nexmail.logout()                   // at sign-out
 ```
 
-`signature` is the hex HMAC-SHA256 of the user ID, made on your server with the
-app's signing secret. Return it with your own sign-in response. It stops one
-person from getting another person's pushes, so never make it in the app.
+`signature` proves that this person really is that user. The app key is public, so
+without one, anyone could log in with someone else's user ID and get their pushes.
+Your server makes it when the person signs in and returns it with your own sign-in
+response: the hex HMAC-SHA256 of the user ID, with the app's signing secret. Never
+make it in the app.
 
 On your server:
 
@@ -71,11 +73,12 @@ Nexmail.login(user.id, signature, email = user.email)
 ## What they do
 
 ```kotlin
-Nexmail.identify(firstName = "Ana", properties = mapOf("plan" to "pro"))
+Nexmail.identify(firstName = "Ana", lastName = "Silva", properties = mapOf("plan" to "pro"))
 Nexmail.track("Workout Finished", properties = mapOf("minutes" to 32))
 ```
 
-`identify` saves what you know about the person. Properties merge into what is
+`login` says who the person is; `identify` adds what you know about them, so it takes
+no user ID. Properties merge into what is
 there, `null` removes one, and only a change is sent, so you can call it at each
 start. `track` records an event, which can start a flow.
 
